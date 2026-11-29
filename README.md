@@ -10,8 +10,8 @@ This plugin connects Claude Code to it in one step:
   `claim_task` and `retire_entry`.
 - **The project's brief at the start of every session**: its guardrails, open
   tasks and latest decisions are in the context before your first prompt, at
-  startup, after `/clear` and after compaction. No rules to paste, and no
-  guardrail missed because the agent forgot to look.
+  startup, after `/clear` and after compaction. If the brief omits guardrails,
+  the hook tells Claude how to page through the rest and read excerpts in full.
 
 ## Install
 

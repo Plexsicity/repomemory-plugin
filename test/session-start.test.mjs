@@ -60,9 +60,26 @@ test('an unknown project lists the account\'s projects instead of starting a sec
 
 test('a long brief is cut below Claude Code\'s limit', () => {
   const many = Array.from({ length: 200 }, (_, i) => ({ id: `GUARD-${i}`, kind: 'guardrail', title: 'x'.repeat(40), body: 'y'.repeat(200) }));
-  const text = formatBrief({ ...brief, guardrails: many }, 'acme/shop');
+  const text = formatBrief({ ...brief, guardrails: many, guardrails_truncated: true, guardrails_next_before: 812 }, 'acme/shop');
   assert.ok(text.length <= MAX_CHARS, String(text.length));
   assert.match(text, /cut short/);
+  assert.match(text, /Guardrails are incomplete/);
+  assert.match(text, /`\{"project":"acme\/shop","kind":"guardrail"\}`/);
+  assert.doesNotMatch(text, /812/);
+});
+
+test('a server-capped brief reports the total, continuation cursor, and body excerpts', () => {
+  const text = formatBrief({
+    ...brief,
+    guardrails: [{ ...brief.guardrails[0], body_truncated: true }],
+    guardrails_truncated: true,
+    guardrails_next_before: 2,
+    counts: { guardrails: 5 },
+  }, 'acme/shop');
+  assert.match(text, /Guardrails are incomplete \(1 of 5 shown\)/);
+  assert.match(text, /`\{"project":"acme\/shop","kind":"guardrail","before":2\}`/);
+  assert.match(text, /follow each `next_before`/);
+  assert.match(text, /excerpt; call `recall` with this entry's `id`/);
 });
 
 test('the project comes from the memory block, then the git remote, then the folder', () => {

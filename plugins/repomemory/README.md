@@ -6,9 +6,9 @@ Gives Claude Code the project's memory without any setup in the repository:
   `recall`, `record_entry`, `claim_task` and `retire_entry`.
 - **The brief at the start of every session**: a SessionStart hook loads the
   project's guardrails, open tasks and latest decisions, lessons and notes into
-  the context at startup, after `/clear` and after compaction. The agent
-  starts where the last session stopped, and never misses a guardrail because
-  it forgot to call `brief`.
+  the context at startup, after `/clear` and after compaction. When the brief
+  omits guardrails, the hook tells Claude how to page through the rest and
+  read any abbreviated rule in full.
 
 ## Install
 
