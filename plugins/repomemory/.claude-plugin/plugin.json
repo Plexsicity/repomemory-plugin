@@ -1,6 +1,6 @@
 {
   "name": "repomemory",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared project memory for Claude Code: the RepoMemory MCP server, and the project's brief (guardrails, open tasks, latest decisions) loaded at the start of every session.",
   "author": { "name": "Plexsicity", "url": "https://repomemory.dev" },
   "homepage": "https://repomemory.dev/docs",
